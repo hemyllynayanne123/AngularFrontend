@@ -1,0 +1,61 @@
+<div class="min-h-screen bg-gray-100 p-8">
+
+  <h1 class="text-4xl font-bold text-center mb-8">
+    Galeria de Fotos
+  </h1>
+
+  <div class="flex justify-center mb-8">
+
+    <label
+      class="bg-blue-600 text-white px-6 py-3 rounded-xl cursor-pointer hover:bg-blue-700 transition"
+    >
+      Upload Foto
+
+      <input
+        type="file"
+        class="hidden"
+        (change)="onFileSelected($event)"
+      />
+    </label>
+
+  </div>
+
+  @if (loading) {
+
+    <div class="text-center text-xl mb-8">
+      Carregando fotos...
+    </div>
+
+  }
+
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+  >
+
+    @for (photo of photoService.photos(); track photo.id) {
+
+      <div
+        class="bg-white rounded-2xl shadow-md overflow-hidden"
+      >
+
+        <img
+          [src]="photo.url"
+          [alt]="photo.nome"
+          class="w-full h-64 object-cover"
+        />
+
+        <div class="p-4">
+
+          <p class="font-semibold">
+            {{ photo.nome }}
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
